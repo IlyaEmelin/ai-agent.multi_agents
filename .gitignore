@@ -1,0 +1,6 @@
+/temp/
+/.venv/
+/.idea/
+/.env
+/__pycache__/
+/src/__pycache__/
