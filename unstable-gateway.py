@@ -108,5 +108,15 @@ except OSError:
         "же ноутбуке. Перезапустите ядро или закройте старый "
         "запуск и прогоните файл с нуля."
     )
-threading.Thread(target=server.serve_forever, daemon=True).start()
-print("Шлюз партнёра поднят: http://127.0.0.1:8010")
+if __name__ == "__main__":
+    print("Шлюз партнёра поднят: http://127.0.0.1:8010")
+    print("Нажмите Ctrl+C, чтобы остановить шлюз.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nШлюз партнёра остановлен")
+    finally:
+        server.server_close()
+else:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    print("Шлюз партнёра поднят: http://127.0.0.1:8010")
